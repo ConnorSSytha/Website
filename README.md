@@ -44,7 +44,7 @@ Framer Motion’s `LazyMotion`/`domAnimation` powers staged hero entrances, mask
 
 ## Cloudflare
 
-For Cloudflare Pages, use build command `npm run build`, output directory `dist`, and a supported Node version. `public/_redirects` is copied into `dist` and rewrites `/*` to `/index.html` with status 200 so React Router deep links work on refresh. This follows the [Cloudflare React guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-react-site/). There is no top-level `404.html`.
+For Cloudflare Pages, use build command `npm run build`, output directory `dist`, and a supported Node version. Rely on [Cloudflare Pages’ built-in SPA fallback](https://developers.cloudflare.com/pages/configuration/serving-pages/#single-page-application-spa-rendering): without a top-level `404.html`, Pages serves the app for incoming paths such as `/projects/butter-paws`, and React Router renders the matching page. No `_redirects` file is needed. Do not add the catch-all `/* /index.html 200` rule; it triggers Cloudflare’s infinite-loop validation. Keep the application’s React `NotFound` route, which is separate from a static `404.html` file.
 
 The original `CNAME` is retained for reference; configure the domain through Cloudflare when deploying. Nothing has been deployed. If using Workers static assets rather than Pages, configure `assets.not_found_handling` as `single-page-application` in that deployment’s Wrangler configuration.
 
