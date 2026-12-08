@@ -1,0 +1,189 @@
+/* Contact: a pool of water that fills the screen beneath the header, where
+   dancers' hands leave ink and the title bounces on their beat (see
+   inkDance.js). */
+.contact-pool {
+  --header-space: 77px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  min-height: max(560px, calc(100svh - var(--header-space)));
+  background: var(--paper);
+}
+.contact-ink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* White text blended by difference reads as ink on paper and turns pale
+   wherever the ink runs underneath it. */
+.contact-over {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.contact-over a {
+  pointer-events: auto;
+}
+.contact-over :focus-visible {
+  outline-color: #fff;
+}
+.contact-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: clamp(28px, 3.4vw, 48px);
+}
+.contact-hint {
+  text-align: right;
+  opacity: 0.7;
+  transition: opacity 1.2s ease 2.5s;
+}
+.contact-hint.is-done {
+  opacity: 0;
+}
+.hint-touch {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .hint-mouse {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
+}
+.contact-title {
+  margin: auto 0 auto -0.065em;
+  padding-block: clamp(36px, 7vh, 88px);
+  font: 400 clamp(84px, 11.4vw, 188px) / 0.84 var(--sans);
+  letter-spacing: -0.067em;
+  text-transform: uppercase;
+  user-select: none;
+}
+.title-line {
+  display: block;
+  white-space: nowrap;
+}
+.title-line + .title-line {
+  margin: 0.07em 0 0 0.42em;
+}
+.lift {
+  display: inline-block;
+  /* Near the baseline, so a letter squashes and rocks on its feet. */
+  transform-origin: 50% 85%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lift {
+    will-change: transform;
+  }
+}
+/* Difference blending shows this as the site's cobalt over paper. */
+.contact-over a:hover {
+  color: #cdb839;
+}
+.contact-reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding-bottom: clamp(32px, 4.5vw, 64px);
+}
+.contact-over a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.contact-email {
+  font-size: clamp(22px, 2.4vw, 38px);
+  letter-spacing: -0.03em;
+}
+.contact-elsewhere {
+  display: flex;
+  gap: clamp(22px, 2.6vw, 40px);
+  list-style: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.contact-elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+  border-top: 1px solid rgb(255 255 255 / 38%);
+  font: 11px/1.6 var(--mono);
+}
+.colophon a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .contact-pool {
+    --header-space: 63px;
+  }
+  .contact-hint {
+    max-width: 22ch;
+  }
+  .contact-title {
+    font-size: clamp(62px, 19.6vw, 114px);
+  }
+  .title-line + .title-line {
+    margin-left: 0.49em;
+  }
+  .contact-reach {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .colophon {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-hint {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .contact-ink {
+    display: none;
+  }
+  .contact-over {
+    mix-blend-mode: normal;
+  }
+}
+@media print {
+  .contact-ink {
+    display: none;
+  }
+  .contact-over {
+    color: #000;
+    mix-blend-mode: normal;
+  }
+}

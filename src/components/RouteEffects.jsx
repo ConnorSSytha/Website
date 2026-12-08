@@ -4,19 +4,21 @@ export default function RouteEffects() {
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
-    if (
-      location.pathname === "/" &&
-      location.hash === "#butter-paws-case-study"
-    ) {
-      navigate("/projects/butter-paws", { replace: true });
+    const legacyAnchors = {
+      "#butter-paws-case-study": "/#projects",
+      "#experience": "/#about",
+    };
+    if (location.pathname === "/" && legacyAnchors[location.hash]) {
+      navigate(legacyAnchors[location.hash], { replace: true });
       return;
     }
+    const pageTitles = {
+      "/": "Connor Sytha — Portfolio",
+      "/projects/dance-vision": "Dance Vision — Connor Sytha",
+    };
     document.title =
-      location.pathname === "/projects/butter-paws"
-        ? "Butter Paws — Connor Sytha"
-        : location.pathname === "/"
-          ? "Connor Sytha — Portfolio"
-          : "Page not found — Connor Sytha";
+      pageTitles[location.pathname.replace(/\/$/, "") || "/"] ||
+      "Page not found — Connor Sytha";
     const frame = requestAnimationFrame(() => {
       const target = location.hash
         ? document.getElementById(location.hash.slice(1))

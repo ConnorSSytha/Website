@@ -1,11 +1,18 @@
-import Button from "../components/Button";
+import { Link } from "react-router";
+import "../styles/secondary.css";
+
 export default function NotFound() {
   return (
-    <section className="not-found container">
-      <p className="eyebrow">404</p>
-      <h1>That page isn’t here.</h1>
-      <p>You can find my work and contact details on the homepage.</p>
-      <Button to="/">Return Home</Button>
+    <section
+      className="missing-page secondary-page"
+      aria-labelledby="missing-title"
+    >
+      <p className="study-label">Error 404</p>
+      <h1 id="missing-title">Page missing.</h1>
+      <p>This address doesn’t lead to a page on my site.</p>
+      <Link className="text-link study-action" to="/">
+        Back to the homepage
+      </Link>
     </section>
   );
 }
